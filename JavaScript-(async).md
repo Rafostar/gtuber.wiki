@@ -1,0 +1,40 @@
+```js
+const { Gio, GLib, Gtuber } = imports.gi;
+
+let loop = GLib.MainLoop.new(null, false);
+let client = new Gtuber.Client();
+
+Gio._promisify(client, 'get_media_info_async', 'get_media_info_finish');
+
+function printInfo(info)
+{
+  let streams = info.get_streams();
+
+  log(`TITLE: ${info.title}`);
+  log(`DURATION: ${info.duration}\n`);
+
+  for(let stream of streams) {
+    const [success, vcodec, acodec] = stream.get_codecs();
+    if(success) {
+      log("VIDEO CODEC: " + vcodec);
+      log("AUDIO CODEC: " + acodec);
+    }
+    log(`RESOLUTION: ${stream.width}x${stream.height}@${stream.fps}`);
+    log(`URI: ${stream.uri}\n`);
+  }
+
+  loop.quit();
+}
+
+function printError(err)
+{
+  logError(err);
+  loop.quit();
+}
+
+client.get_media_info_async(
+  "https://www.example.com/video?v=123", null
+).then(printInfo).catch(printError);
+
+loop.run();
+```
