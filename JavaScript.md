@@ -5,7 +5,7 @@ let client = new Gtuber.Client();
 let info;
 
 try {
-  info = client.get_media_info("https://www.example.com/video?v=123");
+  info = client.fetch_media_info("https://www.example.com/video?v=123", null);
 } catch(err) {
   logError(err);
 }
