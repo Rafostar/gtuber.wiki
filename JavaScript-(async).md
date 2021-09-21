@@ -4,11 +4,11 @@ const { Gio, GLib, Gtuber } = imports.gi;
 let loop = GLib.MainLoop.new(null, false);
 let client = new Gtuber.Client();
 
-Gio._promisify(client, 'get_media_info_async', 'get_media_info_finish');
+Gio._promisify(client, 'fetch_media_info_async', 'fetch_media_info_finish');
 
 function printInfo(info)
 {
-  let streams = info.get_streams();
+  let streams = info.get_adaptive_streams();
 
   log(`TITLE: ${info.title}`);
   log(`DURATION: ${info.duration}\n`);
@@ -32,7 +32,7 @@ function printError(err)
   loop.quit();
 }
 
-client.get_media_info_async(
+client.fetch_media_info_async(
   "https://www.example.com/video?v=123", null
 ).then(printInfo).catch(printError);
 
