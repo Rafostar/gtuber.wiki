@@ -7,7 +7,7 @@ client = Gtuber.Client()
 info = None
 
 try:
-    info = client.get_media_info("https://www.example.com/video?v=123")
+    info = client.get_media_info("https://www.example.com/video?v=123", None)
 except GLib.Error as err:
     print(err.message)
 
