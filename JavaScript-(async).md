@@ -8,21 +8,26 @@ Gio._promisify(client, 'fetch_media_info_async', 'fetch_media_info_finish');
 
 function printInfo(info)
 {
-  let streams = info.get_adaptive_streams();
-
   log(`TITLE: ${info.title}`);
-  log(`DURATION: ${info.duration}\n`);
+  log(`DURATION: ${info.duration}`);
 
-  for(let stream of streams) {
-    const [success, vcodec, acodec] = stream.get_codecs();
-    if(success) {
-      log("VIDEO CODEC: " + vcodec);
-      log("AUDIO CODEC: " + acodec);
+  let streams = info.get_streams();
+  let adaptiveStreams = info.get_adaptive_streams();
+
+  log(`STREAMS: ${streams.length}`);
+  log(`ADAPTIVE STREAMS: ${adaptiveStreams.length}\n`);
+
+  for(let arr of [streams, adaptiveStreams]) {
+    for(let stream of arr) {
+      const [success, vcodec, acodec] = stream.get_codecs();
+      if(success) {
+        log("VIDEO CODEC: " + vcodec);
+        log("AUDIO CODEC: " + acodec);
+      }
+      log(`RESOLUTION: ${stream.width}x${stream.height}@${stream.fps}`);
+      log(`URI: ${stream.uri}\n`);
     }
-    log(`RESOLUTION: ${stream.width}x${stream.height}@${stream.fps}`);
-    log(`URI: ${stream.uri}\n`);
   }
-
   loop.quit();
 }
 
