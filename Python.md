@@ -12,17 +12,22 @@ except GLib.Error as err:
     print(err.message)
 
 if info:
-    streams = info.get_streams()
-
     print("TITLE: {}".format(info.props.title))
-    print("DURATION: {}\n".format(info.props.duration))
+    print("DURATION: {}".format(info.props.duration))
 
-    for stream in streams:
-        [success, vcodec, acodec] = stream.get_codecs()
-        if success:
-            print("VIDEO CODEC: {}".format(vcodec))
-            print("AUDIO CODEC: {}".format(acodec))
+    streams = info.get_streams()
+    adaptive_streams = info.get_adaptive_streams()
 
-        print("RESOLUTION: {}x{}@{}".format(stream.props.width, stream.props.height, stream.props.fps))
-        print("URI: {}\n".format(stream.props.uri))
+    print("STREAMS: {}".format(len(streams)))
+    print("ADAPTIVE STREAMS: {}\n".format(len(adaptive_streams)))
+
+    for arr in streams, adaptive_streams:
+        for stream in arr:
+            [success, vcodec, acodec] = stream.get_codecs()
+            if success:
+                print("VIDEO CODEC: {}".format(vcodec))
+                print("AUDIO CODEC: {}".format(acodec))
+
+            print("RESOLUTION: {}x{}@{}".format(stream.props.width, stream.props.height, stream.props.fps))
+            print("URI: {}\n".format(stream.props.uri))
 ```
